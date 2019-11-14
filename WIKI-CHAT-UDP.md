@@ -16,4 +16,13 @@ La connessione tra client e server, viene stabilita tramite un socket, ovvero un
 
 CLIENT:
 
-il client è composto da un sistema multi-threading, ovvero più thread che lavorano 
+il client è composto da un sistema multi-threading.
+
+i due thread in questione, sono:
+- "ReceiveAndPrint" che ha la funzione di rimanere in ascolto del server e che invierà poi i messaggi inviati dai vari client che scrivono.
+- "sendUserInput" che ha la funzione di inviare il messaggio scritto dall'utente al server.
+
+questi due thread corrispondono a 2 classi.
+-ReceiveFromServerAndPrint questa classe corrisponde al primo thread, e si occupa di gestire tutti i messaggi che arrivano dal server,
+-SendUserInputToServer
+
