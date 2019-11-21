@@ -60,10 +60,17 @@ Come avveniva su console, anche tramite GUI, un nuovo client connesso riceve fin
 **CLASSI UTILIZZATE NEL PROGETTO:**
 
 -InetAddress - classe necessaria per rappresentare un indirizzo IP.
+
 -DatagramSocket - classe che permette la creazione di un Socket.
+
 -Thread - classe che permette di gestire contemporaneamente più processi.
+
 -DatagramPacket - classe che permette la creazione di pacchetti da inviare o ricevere.
+
 -Scanner - classe che consente di prendere gli input da tastiera inseriti dagli utenti.
+
 -HashMap - Struttura dati che viene utilizzata in questo caso, per salvare la coppia indirizzo IP, Porta di ciascun client connesso.
+
 -LinkedList - Struttura dati utilizzata per salvare gli ultimi 10 messaggi della chat.
+
 -Client - classe per la gestione semplificata degli indirizzi IP e delle porte dei client. Viene utilizzata per la creazione dei ClientID necessari per spedire i pacchetti a tutti i client connessi e per essere a conoscenza di quali sono i client connessi al server.
