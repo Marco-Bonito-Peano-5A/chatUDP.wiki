@@ -54,7 +54,7 @@ A tutti i componenti del JFrame, tranne per la textarea, è stato aggiunto un Ac
 
 L'utente è in grado di cominciare ad inviare e ricevere messaggi.
 La chat fa utilizzo di un thread che è sempre in ascolto e pronto a ricevere messaggi da altri client.
-Sono state aggiunte alcune piccole funzioni che rendono l'interfaccia più comoda e semplice: testo in grassetto nella textarea, l'output di messaggi per informare l'utente su quanto sta facendo, l'autocancellazione del contenuto del textfield una volta premuto su di esso o inviato un messaggio e l'aggiunta delle informazioni riguardanti l'username e IP del server inserito come titolo del JFrame.
+
 Come avveniva su console, anche tramite GUI, un nuovo client connesso riceve fino a 10 degli ultimi messaggi inviati in chat.
 
 **CLASSI UTILIZZATE NEL PROGETTO:**
