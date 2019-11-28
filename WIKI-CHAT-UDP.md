@@ -1,76 +1,71 @@
-OBIETTIVO DEL PROGETTO:
+**OBIETTIVO DEL PROGETTO:**
 
-L'obiettivo del progetto è quello di realizzare una chat udp nella quale più utenti (CLIENT) possono collegarsi contemporaneamente e comunicare liberamente tra loro(come un semplice gruppo di whatsapp).
+L'obiettivo del progetto è quello di **realizzare una chat udp** nella quale più utenti (CLIENT) possono collegarsi contemporaneamente e comunicare liberamente tra loro(come un semplice gruppo di Whatsapp).
 
-COME VIENE REALIZZATO:
+**COME VIENE REALIZZATO:**
 
-tramite l'utilizzo della base del progetto, realizzata dal professore, noi abbiamo dovuto apportare 3 modifiche al suddetto progetto,per renderlo utilizzabile come chat con più client.
-le varie modifiche effettuate , sono state:
-- l'aggiunta del proprio username da parte dell'utente, una volta connesso al server.
-- l'aggiunta di un'interfaccia grafica, che rende il programma più semplice per l'utente ed inoltre migliora la visibilità e la comprensione da parte di esso.
-- la creazione di una funzione che permette ad ogni nuovo utente che si connette al server di visualizzare gli ultimi 10 messaggi inviati dai vari client .
+Tramite l'utilizzo della base del progetto, realizzata dal professore, abbiamo dovuto apportare 3 modifiche al progetto:
 
-COME FUNZIONA?
+- **l'aggiunta del proprio username** da parte dell'utente, una volta che si connette al server.
+- **l'aggiunta di un'interfaccia grafica**, che rende il programma più semplice per l'utente ed inoltre migliora la visibilità e la comprensione da parte di esso.
+- la creazione di una funzione che permette ad ogni nuovo utente che si connette al server, di **visualizzare gli ultimi 10 messaggi inviati** dai vari client.
+
+**COME FUNZIONA?**
 
 La connessione tra client e server, viene stabilita tramite un socket, ovvero un canale di comunicazione.
 
-CLIENT:
+**CLIENT:**
 
-il client è composto da un sistema multi-threading.
+Il client è composto da un sistema multi-threading. I due thread in questione, sono:
 
-i due thread in questione, sono:
-- "ReceiveAndPrint" che ha la funzione di rimanere in ascolto del server e che invierà poi i messaggi inviati dai vari client che scrivono.
-- "sendUserInput" che ha la funzione di inviare il messaggio scritto dall'utente al server.
+- **"ReceiveAndPrint"** che ha la funzione di **rimanere in ascolto del server** e che invierà poi i messaggi inviati dai vari client che scrivono.
+- **"SendUserInput"** che ha la funzione di **inviare il messaggio scritto dall'utente al server.**
 
-questi due thread corrispondono a 2 classi.
--ReceiveFromServerAndPrint questa classe corrisponde al primo thread, e si occupa di gestire tutti i messaggi che arrivano dal server,tramite la costruzione di un datagramma, riceve i pacchetti inviati dal server, Il thread rimane in ascolto finché non riceverà un pacchetto il quale verrà convertito in stringa e mandato in output.  
--SendUserInputToServer questa classe corrisponde al secondo thread, e si occupa di prendere il messaggio dell'utente con relativo username(prima modifica), inserire il messaggio e l'username (convertiti in byte) in un buffer e di spedire il tutto al server tramite la creazione di un DatagramPacket. 
-Nel DatagramPacket verranno indicati l'indirizzo del server, la porta del server, la lunghezza del buffer e il buffer (che contenente il messaggio e l'username). Una volta completata la creazione del DatagramPacket, quest'ultimo viene inviato.
+Questi due thread corrispondono a 2 classi.
 
-SERVER:
+-**ReceiveFromServerAndPrint** questa classe corrisponde al primo thread, e si occupa di gestire tutti i messaggi che arrivano dal server,tramite la costruzione di un datagramma, riceve i pacchetti inviati dal server, Il thread rimane in ascolto finché non riceverà un pacchetto il quale verrà convertito in stringa e mandato in output.  
+-**SendUserInputToServer** questa classe corrisponde al secondo thread e si occupa di prendere il messaggio dell'utente con relativo username(prima modifica), inserire il messaggio e l'username (convertiti in byte) in un buffer e di spedire il tutto al server tramite la creazione di un DatagramPacket. 
+Nel **DatagramPacket** verranno indicati l'indirizzo del server, la porta del server, la lunghezza del buffer e il buffer (che contenente il messaggio e l'username). Una volta completata la creazione del DatagramPacket, quest'ultimo viene inviato.
+
+**SERVER:**
 
 All'interno del server, vengono dichiarati un DatagramPacket ("answer") per la creazione di un pacchetto di risposta a tutti i clients ed un buffer per contenere il messaggio ricevuto o da inviare.
 Anch'esso ha un singolo thread necessario per stabile la connessione.
 
-Il server ha una classe "Clients" che serve per memorizzare l'indirizzo e la porta dei clients che si collegano al server. La memorizzazione dei clients è necessaria per poter inviare i messaggi ricevuti da un client a tutti gli altri client connessi e viene effettuata tramite l'utilizzo di una HashMap che salva l'indirizzo e la porta del client sotto forma di stringa.
+Il server ha una classe **"Clients"** che serve per memorizzare l'indirizzo e la porta dei client che si collegano al server. La memorizzazione dei client è necessaria per poter inviare i messaggi ricevuti da un client a tutti gli altri client connessi e viene effettuata tramite l'utilizzo di una **HashMap** che salva l'indirizzo e la porta del client sotto forma di stringa.
 
-Ogni volta che viene ricevuto un pacchetto viene controllato se il client è già memorizzato o meno all'interno della HashMap.
-Se la coppia porta e indirizzo (identificata come "ClientID") non esiste, allora viene aggiunta nella lista.
+Ogni volta che viene ricevuto un pacchetto viene controllato se il client è già memorizzato o meno all'interno della HashMap. Se la **coppia porta e indirizzo** (identificata come "ClientID") non esiste, allora viene aggiunta nella lista.
 
-Quando il server riceve un pacchetto, esso invia il messaggio al suo interno a tutti i client presenti  all'interno della HashMap.
-Questo permette di simulare quindi, una chat di gruppo(come whatsapp).
+Quando il server riceve un pacchetto, esso invia il messaggio al suo interno a tutti i client presenti  all'interno della HashMap. Questo permette di simulare quindi, una chat di gruppo(come Whatsapp).
 
-Il server è in grado anche di inviare gli ultimi 10 messaggi della chat ad ogni nuovo client che si aggiunge alla chat(terza modifica da effettuare).
-Per fare questo, è stato implementata una LinkedList in cui vengono salvati gli ultimi 10 messaggi da inviare al nuovo client che ha effettuato una richiesta di connessione al server.
+Il server è in grado anche di inviare gli ultimi 10 messaggi della chat ad ogni nuovo client che si aggiunge alla chat(terza modifica da effettuare). Per fare questo, è stato implementata una **LinkedList** in cui vengono salvati gli **ultimi 10 messaggi da inviare al nuovo client che ha effettuato una richiesta di connessione al server.**
 
-Una volta che la lista ha raggiunto i 10 messaggi, viene rimosso il primo che è stato inserito e viene aggiunto per ultimo il nuovo messaggio inviato in chat.
+Una volta che la lista ha raggiunto i 10 messaggi, **viene rimosso il primo** che è stato inserito e viene aggiunto per ultimo **il nuovo messaggio inviato in chat.**
 Se la LinkedList dovesse contenere meno di 10 messaggi, ai nuovi client connessi vengono comunque inviati gli ultimi messaggi salvati.
 
-INTERFACCIA GRAFICA(seconda modifica da effettuare):
+**INTERFACCIA GRAFICA** (seconda modifica da effettuare):
 
-L'interfaccia è costituita da un menù (avente un  sotto menù per inserire lo username e l'IP del Server), una textarea, un textfield e un bottone.
+L'interfaccia è costituita da un menù (avente un sotto menù per inserire l'username e l'IP del Server), una textarea, un textfield e un bottone.
 All'utente è richiesta l'immissione dell'indirizzo IP del Server a cui collegarsi e del proprio username per essere identificabile in chat.
-A tutti i componenti del JFrame, tranne per la textarea, è stato aggiunto un ActionListener (Il textfield utilizza,invece, un FocusListener che permette di cancellare il contenuto del textfield un volta che l'utente premeva su di esso).
-
-L'utente è in grado di cominciare ad inviare e ricevere messaggi.
+A tutti i componenti del JFrame, tranne per la textarea, è stato aggiunto un ActionListener.
 La chat fa utilizzo di un thread che è sempre in ascolto e pronto a ricevere messaggi da altri client.
 
 Come avveniva su console, anche tramite GUI, un nuovo client connesso riceve fino a 10 degli ultimi messaggi inviati in chat.
 
 **CLASSI UTILIZZATE NEL PROGETTO:**
 
--InetAddress - classe necessaria per rappresentare un indirizzo IP.
+-**InetAddress** - classe necessaria per rappresentare un indirizzo IP.
 
--DatagramSocket - classe che permette la creazione di un Socket.
+-**DatagramSocket** - classe che permette la creazione di un Socket.
 
--Thread - classe che permette di gestire contemporaneamente più processi.
+-**Thread** - classe che permette di gestire contemporaneamente più processi.
 
--DatagramPacket - classe che permette la creazione di pacchetti da inviare o ricevere.
+-**DatagramPacket** - classe che permette la creazione di pacchetti da inviare o ricevere.
 
--Scanner - classe che consente di prendere gli input da tastiera inseriti dagli utenti.
+-**Scanner** - classe che consente di prendere gli input da tastiera inseriti dagli utenti.
 
--HashMap - Struttura dati che viene utilizzata in questo caso, per salvare la coppia indirizzo IP, Porta di ciascun client connesso.
+-**HashMap** - Struttura dati che viene utilizzata in questo caso, per salvare la coppia indirizzo IP, Porta di ciascun client connesso.
 
--LinkedList - Struttura dati utilizzata per salvare gli ultimi 10 messaggi della chat.
+-**LinkedList** - Struttura dati utilizzata per salvare gli ultimi 10 messaggi della chat.
 
--Client - classe per la gestione semplificata degli indirizzi IP e delle porte dei client. Viene utilizzata per la creazione dei ClientID necessari per spedire i pacchetti a tutti i client connessi e per essere a conoscenza di quali sono i client connessi al server.
+-**Client** - classe per la gestione semplificata degli indirizzi IP e delle porte dei client. Viene utilizzata per la creazione dei ClientID necessari per spedire i pacchetti a tutti i client connessi e per essere a conoscenza di quali sono i client connessi al server.
