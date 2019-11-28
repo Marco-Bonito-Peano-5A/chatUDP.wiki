@@ -69,3 +69,38 @@ Come avveniva su console, anche tramite GUI, un nuovo client connesso riceve fin
 -**LinkedList** - Struttura dati utilizzata per salvare gli ultimi 10 messaggi della chat.
 
 -**Client** - classe per la gestione semplificata degli indirizzi IP e delle porte dei client. Viene utilizzata per la creazione dei ClientID necessari per spedire i pacchetti a tutti i client connessi e per essere a conoscenza di quali sono i client connessi al server.
+
+**MODIFICHE EFFETTUATE(CODICE):**
+
+**Prima modifica:**
+
+    System.out.println("usarname: ");         
+    
+    String user= tastiera.nextLine();
+    
+    messaggio = user+": "+tastiera.nextLine();
+
+**Seconda modifica:**
+
+
+
+    
+
+**TEORIA**:
+
+Alla base della creazione di una chat UDP tra client e server c'è l'utilizzo dei SOCKET. I socket sono un canale di comunicazione che permette di inviare e ricevere dati tra due o più host. Questo è possibile attraverso una coppia (IP,PORTA). Nel codice per inizializzare i socket e creare un collegamento bisogna usare la classe DatagramSocket()(fornita in automatico da NetBeans).
+
+Nel caso del server, creo un socket e come parametro passo il numero di porta che serve per capire dove va ricevuto il pacchetto. Nel caso del client invece quando creo un socket non gli passo il numero di porta. Codice per client: DatagramSocket socket = new DatagramSocket(); Codice per server: DatagramSocket socket = new DatagramSocket(port);
+
+
+DatagramPacket request = new DatagramPacket(buffer, buffer.length);
+
+inizializzare l'indirizzo IP (127.0.0.1 ---> localhost) e la porta;
+dopo aver creato un socket, avvia i due thread.
+
+ userDatagram = new DatagramPacket(buffer, buffer.length, address, UDP_port);
+
+
+
+
+
