@@ -99,6 +99,8 @@ Il server richiede al sistema operativo la creazione di una socket, passandogli 
 il client d'altro canto, chiede comunque la creazione della socket al sistema operativo, ma non gli passa la porta, dato il fatto che viene poi inviata all'interno del primo pacchetto che poi verrà inviato al server.
 Se una socket è già stata assegnata dal sistema operativo, ma viene comunque richiesta da un altro programma, al programma verrà inviata un'eccezione che lo avverte di dover richiedere una porta diversa.
 
+L'indirizzo IP serve per indirizzare il pacchetto al Computer giusto, dato il fatto che l'ip identifica il computer, la porta invece, identifica il programma che poi deve usufruire del pacchetto
+
 CODICE SERVER:
 
 DatagramSocket socket = new DatagramSocket(port);
@@ -107,6 +109,9 @@ CODICE PER INVIO PORTA DAL CLIENT:
 
 userDatagram = new DatagramPacket(buffer, buffer.length, address, UDP_port);
 
+CODICE DELLE ECCEZIONI:
+
+throws SocketException, UnknownHostException
 
 
 
