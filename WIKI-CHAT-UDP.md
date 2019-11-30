@@ -86,17 +86,18 @@ Codice per server: DatagramSocket socket = new DatagramSocket(port);
 
 **UTILIZZO LINKEDLIST**:
 ho utilizzato una linkedlist perchè all'interno del metodo della linkedlist, sono definiti altri metodi che sono utili al programmatore per semplificare e velocizzare il processo di programmazione, dato il fatto che non si devono dichiarare ulteriori metodi a mano, ma possono essere utilizzati direttamente.
-Questo mi ha permesso di ridurre la lunghezza del codice e mi ha inoltre permesso di renderlo più dinamico e completo.
+
 
 **UTILIZZO RUNNABLE**:
 ho utilizzato l'interfaccia runnable per poter implementare il multi-threading.
-All'interno del metodo runnable, sono definiti altri metodi tra i quali compare il metodo RUN, questo permette la costruzione del thread.
-Subito dopo, ho instanziato la classe Thread ed ho richiamato il metodo Start, il quale era definito all'interno dell'interfaccia runnable.
+All'interno dell'interfaccia runnable, sono definiti altri metodi tra i quali compare il metodo RUN, questo permette la costruzione del thread.
+Subito dopo l'implementazione dell'interfaccia , ho instanziato la classe Thread ed ho richiamato il metodo Start (il quale era definito all'interno dell'interfaccia runnable).
 Il metodo start, esegue il codice scritto all'interno della classe Run , questo ci permette di eseguire il multi-threading.
 
 **UTILIZZO DELLA SOCKET**:
 Il server richiede al sistema operativo la creazione di una socket, passandogli la sua porta(che servirà poi al client per capire dove inviare il pacchetto).
 il client d'altro canto, chiede comunque la creazione della socket al sistema operativo, ma non gli passa la porta, dato il fatto che viene poi inviata all'interno del primo pacchetto che poi verrà inviato al server.
+Se una socket è già stata assegnata dal sistema operativo, ma viene comunque richiesta da un altro programma, al programma verrà inviata un'eccezione che lo avverte di dover richiedere una porta diversa.
 
 CODICE SERVER:
 
@@ -105,6 +106,8 @@ DatagramSocket socket = new DatagramSocket(port);
 CODICE PER INVIO PORTA DAL CLIENT:
 
 userDatagram = new DatagramPacket(buffer, buffer.length, address, UDP_port);
+
+
 
 
 
