@@ -96,9 +96,15 @@ Il metodo start, esegue il codice scritto all'interno della classe Run , questo 
 
 **UTILIZZO DELLA SOCKET**:
 Il server richiede al sistema operativo la creazione di una socket, passandogli la sua porta(che servirà poi al client per capire dove inviare il pacchetto).
-il client d'altro canto, chiede comunque la creazione della socket al sistema operativo, ma non gli passa la porta, dato il fatto che viene poi inviata all'interno del primo pacchetto che poi verrà inviato al server
+il client d'altro canto, chiede comunque la creazione della socket al sistema operativo, ma non gli passa la porta, dato il fatto che viene poi inviata all'interno del primo pacchetto che poi verrà inviato al server.
 
+CODICE SERVER:
 
+DatagramSocket socket = new DatagramSocket(port);
+
+CODICE PER INVIO PORTA DAL CLIENT:
+
+userDatagram = new DatagramPacket(buffer, buffer.length, address, UDP_port);
 
 
 
