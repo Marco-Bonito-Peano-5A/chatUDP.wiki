@@ -113,6 +113,10 @@ CODICE DELLE ECCEZIONI:
 
 throws SocketException, UnknownHostException
 
+**DIFFERENZE TRA TCP ED UDP (SOCKET)**:
+
+
+
 
 
 
