@@ -119,7 +119,13 @@ Il protocollo UDP permette il trasferimento di dati tra uno o più client ed un 
 Ciò è possibile perché sfrutta i metodi socket e datagram. 
 Il metodo socket in questo protocollo apre la connessione tra un client ed un server, e in esso non vi sono memorizzati i dati ne del destinatario ne del mittente.
 
-Mentre nel metodo datagram vi sono memorizzati i dati del pacchetto di messaggi e i dati del destinatario. Il destinatario, una volta che riceve i dati da qualcuno, conosce già i dati del mittente e questo accade per opera di un'operazione automatica del sistema operativo dello stesso mittente. Ma questo protocollo è inaffidabile poiché non vi sono presenti dei controlli, ciò significa che non possiamo sapere se i dati verranno persi, duplicati o altro durante il trasferimento. Il protocollo TCP invece è detto più affidabile del protocollo UDP perché, appunto, è in grado di effettuare dei controlli. Tra le differenze più sostanziali c'è anche il fatto che esso è in grado di stabilire una connessione con un solo client verso un solo server utilizzando i flussi invece dei datagram. Il motivo è l'inizializzazione della socket, ovvero, mentre nel UDP i dati del destinatario venivano memorizzati nei datagram nel TCP vengono memorizzati nella socket. Perciò se si volesse far comunicare più di un client verso un solo server sarebbe necessario creare più socket ma questa operazione non sarebbe comunque in grado di far comunicare tutti i clients contemporaneamente con il server, bensì uno alla volta.
+Mentre nel metodo datagram vi sono memorizzati i dati del pacchetto di messaggi e i dati del destinatario.
+Il destinatario, una volta che riceve i dati da qualcuno, conosce già i dati del mittente e questo accade per opera di un'operazione automatica del sistema operativo dello stesso mittente.
+Ma questo protocollo è inaffidabile poiché non vi sono presenti dei controlli, ciò significa che non possiamo sapere se i dati verranno persi, duplicati o altro durante il trasferimento.
+Il protocollo TCP invece è detto più affidabile del protocollo UDP perché, appunto, è in grado di effettuare dei controlli.
+Tra le differenze più sostanziali c'è anche il fatto che esso è in grado di stabilire una connessione con un solo client verso un solo server utilizzando i flussi invece dei datagram .
+Il motivo è l'inizializzazione della socket, ovvero, mentre nel UDP i dati del destinatario venivano memorizzati nei datagram nel TCP vengono memorizzati nella socket.
+Perciò se si volesse far comunicare più di un client verso un solo server sarebbe necessario creare più socket ma questa operazione non sarebbe comunque in grado di far comunicare tutti i clients contemporaneamente con il server, bensì uno alla volta.
 
 
 
